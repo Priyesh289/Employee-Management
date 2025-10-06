@@ -14,13 +14,14 @@ app.use(cors())
 app.use(express.json())
 
 //ROUTES
-app.use("/api/employee",router)
+app.use("/api/employee", router)
+
 // -------------------HEALTH-CHECK ROUTE----------------
-app.get('/health-check' , (req, res)=> {
+app.get('/health-check', (req, res) => {
     res.send(`Server is running at ! ${PORT}`)
 })
 
-app.listen(PORT , async() => {
+app.listen(PORT, async () => {
     await connectDb();
-    console.log(`✅ App is listening on port ${PORT}`);
+    console.log(`✅ server running on http://localhost:${PORT}`);
 });
